@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Capstone IoT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -60, "left": -100, "attrs": { "temperature": "38" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": -120, "left": 100, "attrs": {} },
+    { "type": "wokwi-led", "id": "led", "top": -50, "left": 160, "attrs": { "color": "red" } },
+    { "type": "wokwi-servo", "id": "servo", "top": 50, "left": 190, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 130, "left": -110, "attrs": { "color": "green" } },
+    { "type": "wokwi-pushbutton", "id": "btn2", "top": 130, "left": 30, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -25, "left": 180, "rotate": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:D15", "green", [ "v0" ] ],
+    [ "buzzer:1", "esp:D13", "orange", [ "v0" ] ],
+    [ "buzzer:2", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led:A", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "esp:D12", "orange", [ "v0" ] ],
+    [ "led:C", "esp:GND.2", "black", [ "v0" ] ],
+    [ "servo:V+", "esp:VIN", "red", [ "v0" ] ],
+    [ "servo:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "servo:PWM", "esp:D14", "green", [ "v0" ] ],
+    [ "btn1:1.l", "esp:D25", "green", [ "v0" ] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [ "v0" ] ],
+    [ "btn2:1.l", "esp:D26", "blue", [ "v0" ] ],
+    [ "btn2:2.l", "esp:GND.1", "black", [ "v0" ] ]
+  ]
+}
